@@ -44,7 +44,6 @@ def about(request):
 # ROOMS
 # =========================
 
-@login_required
 def rooms(request):
 
     rooms = Room.objects.all()
