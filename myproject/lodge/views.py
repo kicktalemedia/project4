@@ -24,7 +24,12 @@ from datetime import timedelta
 # =========================
 
 def home(request):
-    return render(request, "lodge/home.html")
+    featured_rooms = Room.objects.all()[:4]
+    return render(
+        request,
+        "lodge/home.html",
+        {"featured_rooms": featured_rooms}
+    )
 
 
 # =========================
