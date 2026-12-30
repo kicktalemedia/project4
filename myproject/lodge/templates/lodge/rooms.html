@@ -115,8 +115,7 @@
     <p><span>Room price</span><strong id="roomPrice">Rs. 0</strong></p>
     <p><span>Facilities</span><strong id="facilityPrice">Rs. 0</strong></p>
     <h3><span>Total</span><span id="totalPrice">Rs. 0</span></h3>
-    <button type="button" id="bookButton" class="bookButton" disabled>Continue to booking <span aria-hidden="true">→</span></button>
-    <p class="booking-hint">Choose an available room to continue. You'll be asked to log in before booking.</p>
+    <button type="button" id="bookButton" class="bookButton" data-authenticated="{{ request.user.is_authenticated|yesno:'true,false' }}" data-login-url="{% url 'login' %}?next={% url 'payment' %}" data-payment-url="{% url 'payment' %}" disabled>Continue to booking <span aria-hidden="true">→</span></button>
   </section>
 </main>
 
