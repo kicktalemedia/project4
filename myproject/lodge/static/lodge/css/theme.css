@@ -1,0 +1,91 @@
+/* Lodge Stay shared visual theme */
+:root{--ls-ink:#20332d;--ls-green:#315b4b;--ls-gold:#c59b62;--ls-cream:#f7f5f0;--ls-muted:#707b74;--ls-line:#e8e7e0}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif!important;color:var(--ls-ink)!important;background:#f8f7f3!important;line-height:1.6}
+a{transition:color .2s,background .2s,transform .2s}
+nav,.navbar{min-height:76px;padding:12px 7%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px;background:#fff!important;box-shadow:0 3px 18px #172b2010!important;position:relative;z-index:5}
+nav .logo,.navbar .logo{font-family:Georgia,serif!important;font-size:26px!important;font-weight:bold;color:var(--ls-ink)!important;letter-spacing:-1px}
+nav .logo span,.navbar .logo span{color:var(--ls-gold)}
+.nav-links{display:flex!important;align-items:center;gap:25px!important;flex-wrap:wrap}
+.nav-links a{font-size:13px!important;color:#526159!important;text-decoration:none}
+.nav-links a:hover,.nav-links a.active{color:var(--ls-gold)!important}
+.nav-links a:last-child{color:var(--ls-green)!important}
+.page-header,.rooms-section>h1,.profile-section>h1,.edit-section>h1,.payment-section>h1{font-family:Georgia,serif;color:var(--ls-ink)}
+.page-header{padding:65px 20px!important;text-align:center;background:linear-gradient(120deg,#20332d,#315b4b)!important;color:white!important}
+.page-header h1{font:normal clamp(34px,5vw,52px) Georgia,serif!important;color:white!important}
+.page-header p{color:#e4e8e2}
+section{scroll-margin-top:25px}
+.about-section,.mission-section,.why-section{padding:65px 8%!important}
+.about-section{display:grid!important;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:#fff}
+.about-image img{width:100%;height:390px;object-fit:cover;border-radius:4px}
+.about-content span,.section-title span{font-size:11px;letter-spacing:2px;color:var(--ls-gold);font-weight:bold}
+.about-content h2,.section-title h2{font:normal clamp(30px,4vw,42px) Georgia,serif;color:var(--ls-ink);margin:12px 0 18px}
+.about-content p{color:var(--ls-muted);margin:0 0 14px}
+.about-btn,.about-content a,.no-booking a{display:inline-block;margin-top:15px;padding:13px 22px;background:var(--ls-green);color:white!important;text-decoration:none;border-radius:3px}
+.mission-section,.why-section{text-align:center;background:var(--ls-cream)}
+.mission-container,.why-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.why-container{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mission-card,.why-card,.room-card,.booking-card,.profile-card,.edit-card,.booking-summary,.payment-card,.login-box,.signup-box{background:#fff!important;border:1px solid var(--ls-line)!important;border-radius:5px!important;box-shadow:0 10px 30px #20332d0b!important}
+.mission-card,.why-card{padding:30px!important}
+.mission-card h3,.why-card h3{font:normal 22px Georgia,serif;color:var(--ls-green);margin-bottom:10px}
+.mission-card p,.why-card p{color:var(--ls-muted)}
+footer{background:#172820!important;color:#d8ded9!important;padding:30px 8%!important;text-align:center}
+.rooms-section{max-width:1200px;margin:0 auto;padding:55px 25px!important}
+.rooms-section>h1,.profile-section>h1,.edit-section>h1,.payment-section>h1{font:normal clamp(34px,4vw,46px) Georgia,serif!important;text-align:center;margin-bottom:8px}
+.room-subtitle,.subtitle,.payment-subtitle{color:var(--ls-muted)!important;text-align:center;margin-bottom:30px}
+.room-container{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px!important}
+.room-card{padding:24px!important;transition:transform .2s,box-shadow .2s}
+.room-card:hover,.booking-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #20332d15!important}
+.room-card h2{font:normal 23px Georgia,serif;color:var(--ls-green)}
+.room-card h3{color:var(--ls-green)}
+.availability{color:var(--ls-muted)}
+.select-room,.bookButton,.payment-buttons button,.pay-button,.esewa-button,button[type=submit],.save-button,.login-box button,.signup-box button{border:0!important;background:var(--ls-green)!important;color:white!important;padding:12px 20px!important;border-radius:3px!important;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.facilities-section,.price-summary{margin-top:28px;padding:25px!important;background:#fff;border:1px solid var(--ls-line);border-radius:5px}
+.facilities-section h2,.price-summary h2,.booking-summary h2{font:normal 25px Georgia,serif;color:var(--ls-green);margin-bottom:16px}
+.facility-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.facility-container label{padding:12px;background:var(--ls-cream);border-radius:3px}
+.price-summary{max-width:620px;margin:28px auto 0}
+.price-summary>p,.summary-row,.total-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--ls-line)}
+.price-summary h3,.total-row{font-size:19px;color:var(--ls-green);font-weight:bold}
+.profile-section,.edit-section,.payment-section{max-width:850px;margin:0 auto;padding:55px 22px!important}
+.profile-card,.edit-card{max-width:650px;margin:25px auto;padding:30px!important}
+.profile-header{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--ls-line)}
+.profile-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--ls-cream);font-size:25px}
+.profile-header h2{font:normal 24px Georgia,serif}
+.profile-information{padding:22px 0}
+.profile-information h3{font:normal 21px Georgia,serif;color:var(--ls-green);margin-bottom:10px}
+.profile-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--ls-line)}
+.profile-label{color:var(--ls-muted)}
+.profile-buttons,.buttons,.payment-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.profile-buttons a,.buttons a,.payment-buttons a{display:inline-block;padding:11px 18px;border-radius:3px;text-decoration:none}
+.edit-button,.cancel-button{background:#eee;color:var(--ls-ink)}
+.logout-button{background:#f4e9e5;color:#8a4033}
+.form-group{margin-bottom:17px}
+label{font-size:13px;font-weight:600;color:#45554c}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:12px 13px;margin-top:6px;border:1px solid #d9ddd7;border-radius:3px;background:#fff;font:14px Arial;color:var(--ls-ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #c59b6244;border-color:var(--ls-gold)}
+.login-box,.signup-box{width:min(440px,calc(100% - 32px));margin:65px auto;padding:35px!important}
+.login-box h1,.signup-box h1{font:normal 32px Georgia,serif;text-align:center;color:var(--ls-ink)}
+.login-box .subtitle,.signup-box .subtitle{text-align:center;color:var(--ls-muted);margin:6px 0 25px}
+.login-box form>label,.signup-box form>label{display:block;margin-top:14px}
+.login-box button,.signup-box button{width:100%;margin-top:20px}
+.forgot-password{text-align:right;margin-top:10px;font-size:12px}
+.forgot-password a,.signup a{color:var(--ls-green);font-weight:bold}
+.signup{text-align:center;margin-top:20px;font-size:13px}
+.error{background:#fff0ed;color:#a13d2e;padding:10px;border-radius:3px;margin:12px 0}
+.booking-card{padding:24px!important;margin:0 0 18px;border-radius:5px}
+.booking-header{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.booking-header h2{font:normal 22px Georgia,serif;color:var(--ls-green)}
+.status{background:#e5f1e9;color:#315b4b;padding:5px 10px;border-radius:20px;font-size:11px}
+.booking-details p{padding:8px 0;border-bottom:1px solid var(--ls-line);color:#56635b}
+.no-booking{text-align:center;padding:45px;background:#fff;border:1px solid var(--ls-line);border-radius:5px}
+.booking-summary{padding:25px!important;margin:25px auto;max-width:650px}
+.payment-option{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--ls-line);border-radius:4px;background:white;margin:12px 0}
+.payment-option p{color:var(--ls-muted);font-weight:normal}
+.payment-buttons{justify-content:center}
+.payment-card{max-width:500px;margin:25px auto;padding:35px!important;text-align:center}
+.payment-card h1{font:normal 30px Georgia,serif}
+.payment-card .amount{font:normal 32px Georgia,serif;color:var(--ls-green);margin:20px}
+.back-button{display:inline-block;margin-top:18px;color:var(--ls-green)}
+@media(max-width:760px){nav,.navbar{align-items:flex-start!important;flex-direction:column;padding:16px 5%!important}.nav-links{gap:12px!important}.about-section{grid-template-columns:1fr;gap:25px}.about-image img{height:260px}.mission-container,.why-container{grid-template-columns:1fr}.rooms-section{padding:35px 15px!important}.profile-row{align-items:flex-start;flex-direction:column;gap:3px}.login-box,.signup-box{margin:35px auto;padding:25px!important}}
