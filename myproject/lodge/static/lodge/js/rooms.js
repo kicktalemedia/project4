@@ -123,7 +123,13 @@ bookButton.addEventListener("click", function() {
         JSON.stringify(bookingData)
     );
 
-    window.location.href = "/payment/";
+    // Send guests directly to the project's own login page.
+    // After login, return them to the payment/booking page.
+    if (bookButton.dataset.authenticated === "true") {
+        window.location.href = bookButton.dataset.paymentUrl;
+    } else {
+        window.location.href = bookButton.dataset.loginUrl;
+    }
 
 });
 
