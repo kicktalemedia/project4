@@ -74,28 +74,6 @@
     </p>
 
 
-    <!-- Clear Button -->
-
-    {% if bookings %}
-
-        <form method="POST"
-              action="{% url 'clear_bookings' %}"
-              onsubmit="return confirm('Are you sure you want to clear all bookings?');">
-
-            {% csrf_token %}
-
-            <button type="submit"
-                    class="clear-button">
-
-                Clear All Bookings
-
-            </button>
-
-        </form>
-
-    {% endif %}
-
-
     <!-- Booking Container -->
 
     <div class="booking-container">
@@ -115,7 +93,7 @@
                     </h2>
 
                     <span class="status">
-                        Confirmed
+                        {{ booking.get_status_display }}
                     </span>
 
                 </div>
@@ -124,6 +102,7 @@
                 <!-- Booking Details -->
 
                 <div class="booking-details">
+                    <p><strong>Booking ID:</strong> {{ booking.booking_code }}</p>
 
                     <p>
 
@@ -199,6 +178,13 @@
                     </p>
 
                 </div>
+
+                {% if booking.status == "confirmed" %}
+                    <form method="POST" action="{% url 'cancel_booking' booking.id %}" onsubmit="return confirm('Cancel this booking?');">
+                        {% csrf_token %}
+                        <button type="submit" class="clear-button">Cancel Booking</button>
+                    </form>
+                {% endif %}
 
             </div>
 
