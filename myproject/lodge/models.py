@@ -3,6 +3,10 @@ from django.contrib.auth.models import User
 import uuid
 
 
+def generate_booking_code():
+    return uuid.uuid4().hex[:12].upper()
+
+
 class Profile(models.Model):
 
     ROLE_CHOICES = [
@@ -79,7 +83,7 @@ class Booking(models.Model):
     booking_code = models.CharField(
         max_length=12,
         unique=True,
-        default=lambda: uuid.uuid4().hex[:12].upper()
+        default=generate_booking_code
     )
 
     status = models.CharField(
