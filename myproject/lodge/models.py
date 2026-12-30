@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+import uuid
 
 
 class Profile(models.Model):
@@ -68,6 +69,24 @@ class Room(models.Model):
 
 
 class Booking(models.Model):
+
+    STATUS_CHOICES = [
+        ('confirmed', 'Confirmed'),
+        ('cancelled', 'Cancelled'),
+        ('completed', 'Completed'),
+    ]
+
+    booking_code = models.CharField(
+        max_length=12,
+        unique=True,
+        default=lambda: uuid.uuid4().hex[:12].upper()
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='confirmed'
+    )
 
     user = models.ForeignKey(
         User,
