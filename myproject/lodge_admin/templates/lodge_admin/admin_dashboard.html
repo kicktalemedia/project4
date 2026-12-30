@@ -26,8 +26,7 @@
             <nav class="menu">
 
                 <!-- Dashboard -->
-                <a href="{% url 'admin_dash
-                board' %}" class="menu-item active">
+                <a href="{% url 'admin_dashboard' %}" class="menu-item active">
                     <span class="icon">⌂</span>
                     <span>Dashboard</span>
                 </a>
@@ -157,6 +156,16 @@
 
                 </div>
 
+
+                <div class="stat-card">
+                    <div class="stat-icon booking-icon">Rs</div>
+                    <div><p>Confirmed Booking Revenue</p><h2>Rs. {{ total_revenue|default:"0" }}</h2></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon user-icon">×</div>
+                    <div><p>Cancelled Bookings</p><h2>{{ cancelled_bookings|default:"0" }}</h2></div>
+                </div>
 
                 <!-- Registered Users -->
                 <div class="stat-card">
