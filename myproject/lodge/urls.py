@@ -80,9 +80,9 @@ urlpatterns = [
     ),
 
     path(
-        'clear-bookings/',
-        views.clear_bookings,
-        name='clear_bookings'
+        'bookings/<int:booking_id>/cancel/',
+        views.cancel_booking,
+        name='cancel_booking'
     ),
 
     path(
