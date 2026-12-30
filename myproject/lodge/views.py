@@ -101,7 +101,7 @@ def cancel_booking(request, booking_id):
             messages.error(request, "This booking cannot be cancelled.")
             return redirect("my_bookings")
 
-        if booking.check_in and booking.check_in <= timezone.now():
+        if booking.check_in and booking.check_in.date() < timezone.localdate():
             messages.error(request, "A booking that has already started cannot be cancelled online.")
             return redirect("my_bookings")
 
