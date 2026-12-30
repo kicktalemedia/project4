@@ -18,6 +18,7 @@ import hmac
 import hashlib
 import base64
 from datetime import timedelta
+from django.db import transaction
 
 
 # =========================
@@ -75,24 +76,43 @@ def my_bookings(request):
         request,
         "lodge/my_bookings.html",
         {
-            "my_bookings": my_bookings
+            "bookings": my_bookings
         }
     )
 
 
 # =========================
-# CLEAR MY BOOKINGS
+# CANCEL A BOOKING
 # =========================
 
 @login_required
-def clear_bookings(request):
+def cancel_booking(request, booking_id):
+    if request.method != "POST":
+        return redirect("my_bookings")
 
-    if request.method == "POST":
+    with transaction.atomic():
+        booking = Booking.objects.select_for_update().filter(
+            id=booking_id,
+            user=request.user,
+            status="confirmed"
+        ).first()
 
-        Booking.objects.filter(
-            user=request.user
-        ).delete()
+        if booking is None:
+            messages.error(request, "This booking cannot be cancelled.")
+            return redirect("my_bookings")
 
+        if booking.check_in and booking.check_in <= timezone.now():
+            messages.error(request, "A booking that has already started cannot be cancelled online.")
+            return redirect("my_bookings")
+
+        booking.status = "cancelled"
+        booking.save(update_fields=["status"])
+
+        room = Room.objects.select_for_update().get(id=booking.room_id)
+        room.available_rooms = min(room.total_rooms, room.available_rooms + 1)
+        room.save(update_fields=["available_rooms"])
+
+    messages.success(request, "Your booking has been cancelled.")
     return redirect("my_bookings")
 
 
