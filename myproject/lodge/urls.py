@@ -5,16 +5,18 @@ from . import views
 
 urlpatterns = [
 
+    # Public landing page
     path(
         '',
-        views.login,
-        name='login'
-    ),
-
-    path(
-        'home/',
         views.home,
         name='home'
+    ),
+
+    # Login page
+    path(
+        'login/',
+        views.login,
+        name='login'
     ),
 
     path(
@@ -95,9 +97,7 @@ urlpatterns = [
         name='logout'
     ),
 
-
-    # FORGOT PASSWORD
-
+    # Forgot password
     path(
         'forgot-password/',
         auth_views.PasswordResetView.as_view(
