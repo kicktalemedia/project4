@@ -1,73 +1,70 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Lodge Management System</title>
-
+    <title>Lodge Stay | A Comfortable Stay Awaits</title>
     <link rel="stylesheet" href="{% static 'lodge/css/home.css' %}">
 </head>
-
 <body>
-
-    
-
-    <!-- Navbar -->
-
-<nav>
-
-    <div class="logo">
-        <a href="{% url 'home' %}" aria-label="Lodge Stay home">Lodge Stay</a>
-    </div>
-
+<nav class="navbar">
+    <a class="logo" href="{% url 'home' %}">Lodge<span>Stay</span></a>
     <div class="nav-links">
-
-    <a href="{% url 'home' %}">Home</a>
-
+        <a class="active" href="{% url 'home' %}">Home</a>
         <a href="{% url 'about' %}">About Us</a>
-
         <a href="{% url 'rooms' %}">Rooms</a>
-
-        <a href="{% url 'my_bookings' %}">My Bookings</a>
-
-        <a href="{% url 'profile' %}">Profile</a>
-
-        <a href="{% url 'logout' %}">
-    Logout
-</a>
-
+        <a href="{% url 'login' %}">My Bookings</a>
+        <a class="nav-cta" href="{% url 'login' %}">Login</a>
     </div>
-
 </nav>
 
+<header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO LODGE STAY</p>
+        <h1>Relax, unwind &<br><em>feel at home.</em></h1>
+        <p class="hero-copy">A peaceful place to rest, recharge and make every stay comfortable.</p>
+        <a class="primary-button" href="{% url 'rooms' %}">Explore our rooms <span>→</span></a>
+    </div>
+    <div class="hero-note">COMFORT · CARE · CONVENIENCE</div>
+</header>
 
-    <!-- Hero Section -->
+<section class="intro">
+    <p class="eyebrow">YOUR HOME AWAY FROM HOME</p>
+    <h2>Stay somewhere that<br><em>feels just right.</em></h2>
+    <p>Whether you're travelling solo, with someone special or with family, discover a room made for your kind of stay.</p>
+</section>
 
-    <section class="hero">
+<section class="featured">
+    <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR PERFECT SPACE</p><h2>Rooms made for <em>rest.</em></h2></div>
+        <a href="{% url 'rooms' %}" class="text-link">View all rooms <span>→</span></a>
+    </div>
+    <div class="room-grid">
+        {% for room in featured_rooms %}
+        <article class="room-card">
+            <div class="room-photo photo-{{ forloop.counter }}">
+                <span class="room-tag">{{ room.get_room_type_display }}</span>
+            </div>
+            <div class="room-info">
+                <div><h3>{{ room.get_room_type_display }} Room</h3><p>Designed for a comfortable stay</p></div>
+                <div class="room-price">Rs. {{ room.price }}<small> / night</small></div>
+            </div>
+            <a class="room-link" href="{% url 'rooms' %}">Explore room <span>→</span></a>
+        </article>
+        {% empty %}
+        <div class="empty-rooms"><h3>Comfort is waiting for you.</h3><p>Our room details will be available soon. Please check back shortly.</p></div>
+        {% endfor %}
+    </div>
+</section>
 
-        <div class="hero-content">
+<section class="closing">
+    <p class="eyebrow">PLAN YOUR NEXT STAY</p>
+    <h2>Your comfortable stay<br>starts <em>right here.</em></h2>
+    <a class="primary-button" href="{% url 'rooms' %}">Discover rooms <span>→</span></a>
+</section>
 
-            <h1>Welcome to LodgeStay</h1>
-
-            <p>
-                Your comfort is our priority.
-                Enjoy a peaceful and comfortable stay with us.
-            </p>
-
-            <a href="{% url 'rooms' %}" class="hero-button">
-                Explore Rooms
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <script src="home.js"></script>
-
+<footer><a class="logo" href="{% url 'home' %}">Lodge<span>Stay</span></a><p>A welcoming place to pause and feel at home.</p><small>© Lodge Stay. All rights reserved.</small></footer>
 </body>
-
 </html>
