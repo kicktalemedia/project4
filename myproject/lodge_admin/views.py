@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 
 from lodge.models import Facility, Room, Booking
+from django.db.models import Sum
 
 
 def admin_required(view_func):
@@ -30,9 +31,13 @@ def admin_dashboard(request):
         room.available_rooms for room in Room.objects.all()
     )
 
-    total_bookings = Booking.objects.count()
+    total_bookings = Booking.objects.filter(status="confirmed").count()
+    cancelled_bookings = Booking.objects.filter(status="cancelled").count()
+    total_revenue = Booking.objects.filter(status="confirmed").aggregate(
+        total=Sum("total_price")
+    )["total"] or 0
 
-    total_users = User.objects.count()
+    total_users = User.objects.filter(is_superuser=False).count()
 
     return render(
         request,
@@ -41,6 +46,8 @@ def admin_dashboard(request):
             'total_rooms': total_rooms,
             'available_rooms': available_rooms,
             'total_bookings': total_bookings,
+            'cancelled_bookings': cancelled_bookings,
+            'total_revenue': total_revenue,
             'total_users': total_users,
         }
     )
