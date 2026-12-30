@@ -28,12 +28,14 @@
             <thead>
 
                 <tr>
+                    <th>Booking ID</th>
                     <th>User</th>
                     <th>Room</th>
                     <th>Facilities</th>
                     <th>Total Price</th>
                     <th>Check-in</th>
                     <th>Check-out</th>
+                    <th>Status</th>
                 </tr>
 
             </thead>
@@ -41,12 +43,13 @@
 
             <tbody>
 
-                {% for booking in bookings_list %}
+                {% for booking in bookings %}
 
                 <tr>
 
+                    <td>{{ booking.booking_code }}</td>
                     <td>
-                        {{ booking.user.username }}
+                        {{ booking.user.username|default:"Guest" }}
                     </td>
 
                     <td>
@@ -72,6 +75,7 @@
                     <td>
                         {{ booking.check_out|date:"M d, Y H:i" }}
                     </td>
+                    <td>{{ booking.get_status_display }}</td>
 
                 </tr>
 
@@ -79,7 +83,7 @@
 
                 <tr>
 
-                    <td colspan="6" class="no-bookings">
+                    <td colspan="8" class="no-bookings">
                         No bookings found.
                     </td>
 
