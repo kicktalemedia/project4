@@ -1,645 +1,128 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Rooms</title>
-
-    <link rel="stylesheet" href="{% static 'lodge/css/rooms.css' %}">
-    <link rel="stylesheet" href="{% static 'lodge/css/theme.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Rooms | Lodge Stay</title>
+  <link rel="stylesheet" href="{% static 'lodge/css/rooms.css' %}">
+  <link rel="stylesheet" href="{% static 'lodge/css/theme.css' %}">
+  <style>
+    .rooms-hero{padding:58px 20px 48px;text-align:center;background:linear-gradient(120deg,rgba(24,45,35,.94),rgba(49,91,75,.88)),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=80') center/cover;color:#fff}
+    .rooms-hero .eyebrow{font-size:11px;letter-spacing:3px;color:#d9b783;font-weight:bold}
+    .rooms-hero h1{font:normal clamp(36px,5vw,54px) Georgia,serif;color:#fff;margin:10px 0}
+    .rooms-hero p{max-width:600px;margin:0 auto;color:#edf0eb}
+    .room-search{max-width:680px;margin:32px auto 38px;display:flex;gap:10px}
+    .room-search input{flex:1;min-width:0;padding:14px 17px;border:1px solid #ddd;border-radius:3px;font-size:15px}
+    .room-search button{padding:0 24px;background:#315b4b;color:#fff;border:0;border-radius:3px;cursor:pointer}
+    .room-card{overflow:hidden;padding:0!important}
+    .room-visual{height:190px;background-position:center;background-size:cover;position:relative}
+    .room-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,35,27,.3),transparent 65%)}
+    .room-visual span{position:absolute;z-index:1;left:15px;bottom:13px;color:white;font-size:12px;letter-spacing:1px}
+    .room-card-content{padding:22px}
+    .room-card-content p{min-height:48px;color:#707b74}
+    .room-card-content h3{font-size:19px;color:#315b4b;margin:15px 0}
+    .room-card .select-room{width:100%}
+    .room-card .select-room.selected{background:#c59b62!important}
+    .room-container{align-items:stretch}
+    .room-search-wrap{padding:0 20px}
+    .facilities-section{max-width:900px}
+    .facility-container label{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+    .facility-container label span{margin-left:auto}
+    .booking-hint{text-align:center;color:#707b74;font-size:13px;margin-top:12px}
+    .rooms-nav-logo{text-decoration:none;font-family:Georgia,serif;font-weight:bold;font-size:25px;color:#20332d}
+    .rooms-nav-logo span{color:#c59b62}
+    @media(max-width:600px){.room-search{flex-direction:column}.room-search button{padding:13px}.room-visual{height:210px}}
+  </style>
 </head>
-
 <body>
+<nav class="navbar">
+  <a class="rooms-nav-logo" href="{% url 'home' %}">Lodge<span>Stay</span></a>
+  <div class="nav-links">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a class="active" href="{% url 'rooms' %}">Rooms</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'my_bookings' %}">My Bookings</a>
+      <a href="{% url 'profile' %}">Profile</a>
+      <a class="nav-cta" href="{% url 'logout' %}">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}">My Bookings</a>
+      <a class="nav-cta" href="{% url 'login' %}">Login</a>
+    {% endif %}
+  </div>
+</nav>
 
-    <!-- Navbar -->
+<header class="rooms-hero">
+  <p class="eyebrow">FIND YOUR PLACE TO UNWIND</p>
+  <h1>Rooms made for your comfort.</h1>
+  <p>Explore our available spaces, choose the room that suits your trip, and add the facilities you need.</p>
+</header>
 
-    <nav>
+<main class="rooms-section">
+  <h1>Discover Your Room</h1>
+  <p class="room-subtitle">Thoughtful comfort for every kind of stay.</p>
 
-        <div class="logo">
-            Lodge Stay
+  <div class="room-search">
+    <input type="search" id="roomSearch" placeholder="Search by room type..." autocomplete="off" aria-label="Search rooms">
+    <button type="button" id="searchButton">Search rooms</button>
+  </div>
+
+  <div class="room-container">
+    {% for room in rooms %}
+      <article class="room-card">
+        <div class="room-visual" style="background-image:url('{% if room.room_type == 'single' %}https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80{% elif room.room_type == 'double' %}https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80{% elif room.room_type == 'deluxe' %}https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80{% endif %}')">
+          <span>LODGE STAY · {{ room.get_room_type_display|upper }}</span>
         </div>
-
-        <div class="nav-links">
-
-            <a href="{% url 'home' %}">
-                Home
-            </a>
-
-            <a href="{% url 'about' %}">
-                About Us
-            </a>
-
-            <a href="{% url 'rooms' %}">
-                Rooms
-            </a>
-
-            <a href="{% url 'my_bookings' %}">
-                My Bookings
-            </a>
-
-            <a href="{% url 'profile' %}">
-                Profile
-            </a>
-
-            <a href="{% url 'logout' %}">
-    Logout
-</a>
-
+        <div class="room-card-content">
+          <h2>{{ room.get_room_type_display }} Room</h2>
+          <p>{% if room.room_type == "single" %}A calm, comfortable space for a solo traveller.{% elif room.room_type == "double" %}A welcoming room with space to relax together.{% elif room.room_type == "deluxe" %}An elevated stay with extra comfort and room to unwind.{% elif room.room_type == "family" %}A spacious option for family time and shared memories.{% else %}A comfortable space for a relaxing stay.{% endif %}</p>
+          <h3>Rs. {{ room.price }} <small>/ night</small></h3>
+          <p class="availability">{% if room.available_rooms > 0 %}{{ room.available_rooms }} rooms available{% else %}<span class="sold-out">Currently unavailable</span>{% endif %}</p>
+          <button type="button" class="select-room" data-id="{{ room.id }}" data-room="{{ room.get_room_type_display }}" data-price="{{ room.price }}" {% if room.available_rooms == 0 %}disabled{% endif %}>{% if room.available_rooms > 0 %}Choose this room{% else %}Sold out{% endif %}</button>
         </div>
+      </article>
+    {% empty %}
+      <div class="no-booking" style="grid-column:1/-1">
+        <h2>No rooms are listed yet</h2>
+        <p>Please check back soon or contact the lodge for availability.</p>
+      </div>
+    {% endfor %}
+  </div>
+  <p id="noSearchResults" style="display:none;text-align:center;margin:22px;color:#707b74">No matching rooms found. Try another room type.</p>
 
-    </nav>
-
-
-    <!-- Rooms -->
-
-    <section class="rooms-section">
-
-        <h1>
-            Choose Your Room
-        </h1>
-
-        <p class="room-subtitle">
-            Select a room that suits your stay
-        </p>
-
-
-        <!-- Room Container -->
-
-        <div class="room-container">
-
-            {% for room in rooms %}
-
-            <div class="room-card">
-
-                <h2>
-                    {{ room.get_room_type_display }}
-                </h2>
-
-                <p>
-
-                    {% if room.room_type == "single" %}
-
-                        Comfortable room suitable for one guest.
-
-                    {% elif room.room_type == "double" %}
-
-                        Spacious room suitable for two guests.
-
-                    {% elif room.room_type == "deluxe" %}
-
-                        Premium room with extra comfort and space.
-
-                    {% elif room.room_type == "family" %}
-
-                        Large room suitable for families and groups.
-
-                    {% endif %}
-
-                </p>
-
-
-                <h3>
-                    Rs. {{ room.price }} / night
-                </h3>
-
-
-                <!-- Availability -->
-
-                <p class="availability">
-
-                    {% if room.available_rooms > 0 %}
-
-                        {{ room.available_rooms }} rooms available
-
-                    {% else %}
-
-                        <span class="sold-out">
-                            No rooms available
-                        </span>
-
-                    {% endif %}
-
-                </p>
-
-
-                <!-- Select Room Button -->
-
-                <button
-                    class="select-room"
-                    data-id="{{ room.id }}"
-                    data-room="{{ room.get_room_type_display }}"
-                    data-price="{{ room.price }}"
-                    {% if room.available_rooms == 0 %}
-                        disabled
-                    {% endif %}
-                >
-
-                    {% if room.available_rooms > 0 %}
-
-                        Select Room
-
-                    {% else %}
-
-                        Sold Out
-
-                    {% endif %}
-
-                </button>
-
-            </div>
-
-            {% empty %}
-
-            <p>
-                No rooms available at the moment.
-            </p>
-
-            {% endfor %}
-
-        </div>
-
-
-        <!-- Facilities -->
-
-<div class="facilities-section">
-
-    <h2>
-        Select Facilities
-    </h2>
-
+  <section class="facilities-section">
+    <h2>Add a little extra comfort</h2>
+    <p style="color:#707b74;margin-bottom:20px">Choose any optional facilities for your stay.</p>
     <div class="facility-container">
-
-        {% for facility in facilities %}
-
+      {% for facility in facilities %}
         <label>
-
-            <input
-                type="checkbox"
-                class="facility"
-                data-name="{{ facility.name }}"
-                data-price="{{ facility.price }}"
-            >
-
-            {{ facility.name }}
-
-            <span>
-                + Rs. {{ facility.price }}
-            </span>
-
+          <input type="checkbox" class="facility" data-name="{{ facility.name }}" data-price="{{ facility.price }}">
+          <span style="margin:0;color:#20332d">{{ facility.name }}</span>
+          <span>+ Rs. {{ facility.price }}</span>
         </label>
-
-        {% empty %}
-
-        <p>
-            No facilities available at the moment.
-        </p>
-
-        {% endfor %}
-
+      {% empty %}
+        <p>No additional facilities are listed.</p>
+      {% endfor %}
     </div>
-
-</div>
-
-        </div>
-
-
-        <!-- Booking Summary -->
-
-        <div class="price-summary">
-
-            <h2>
-                Booking Summary
-            </h2>
-
-
-            <p>
-
-                <span>
-                    Selected Room
-                </span>
-
-                <span id="selectedRoom">
-                    Not Selected
-                </span>
-
-            </p>
-
-
-            <p>
-
-                <span>
-                    Room Price
-                </span>
-
-                <span id="roomPrice">
-                    Rs. 0
-                </span>
-
-            </p>
-
-
-            <p>
-
-                <span>
-                    Facilities
-                </span>
-
-                <span id="facilityPrice">
-                    Rs. 0
-                </span>
-
-            </p>
-
-
-            <h3>
-
-                <span>
-                    Total
-                </span>
-
-                <span id="totalPrice">
-                    Rs. 0
-                </span>
-
-            </h3>
-{% load static %}
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Rooms</title>
-
-    <link rel="stylesheet" href="{% static 'lodge/css/rooms.css' %}">
-</head>
-
-<body>
-
-    <!-- Navbar -->
-
-    <nav>
-
-        <div class="logo">
-            Lodge Stay
-        </div>
-
-        <div class="nav-links">
-
-            <a href="{% url 'home' %}">Home</a>
-
-            <a href="{% url 'about' %}">About Us</a>
-
-            <a href="{% url 'rooms' %}">Rooms</a>
-
-            <a href="{% url 'my_bookings' %}">My Bookings</a>
-
-            <a href="{% url 'profile' %}">Profile</a>
-
-            <a href="{% url 'logout' %}">Logout</a>
-
-        </div>
-
-    </nav>
-
-
-    <!-- Rooms Section -->
-
-    <section class="rooms-section">
-
-        <h1>
-            Choose Your Room
-        </h1>
-
-        <p class="room-subtitle">
-            Select a room that suits your stay
-        </p>
-
-
-        <!-- Room Search -->
-
-        <div class="room-search">
-
-            <input
-                type="text"
-                id="roomSearch"
-                placeholder="Search room type..."
-                autocomplete="off"
-            >
-
-            <button type="button" id="searchButton">
-                Search
-            </button>
-
-        </div>
-
-
-        <!-- Room Container -->
-
-        <div class="room-container">
-
-            {% for room in rooms %}
-
-            <div class="room-card">
-
-                <h2>
-                    {{ room.get_room_type_display }}
-                </h2>
-
-                <p>
-
-                    {% if room.room_type == "single" %}
-
-                        Comfortable room suitable for one guest.
-
-                    {% elif room.room_type == "double" %}
-
-                        Spacious room suitable for two guests.
-
-                    {% elif room.room_type == "deluxe" %}
-
-                        Premium room with extra comfort and space.
-
-                    {% elif room.room_type == "family" %}
-
-                        Large room suitable for families and groups.
-
-                    {% endif %}
-
-                </p>
-
-
-                <h3>
-                    Rs. {{ room.price }} / night
-                </h3>
-
-
-                <!-- Availability -->
-
-                <p class="availability">
-
-                    {% if room.available_rooms > 0 %}
-
-                        {{ room.available_rooms }} rooms available
-
-                    {% else %}
-
-                        <span class="sold-out">
-                            No rooms available
-                        </span>
-
-                    {% endif %}
-
-                </p>
-
-
-                <!-- Select Room Button -->
-
-                <button
-                    class="select-room"
-                    data-id="{{ room.id }}"
-                    data-room="{{ room.get_room_type_display }}"
-                    data-price="{{ room.price }}"
-                    {% if room.available_rooms == 0 %}
-                        disabled
-                    {% endif %}
-                >
-
-                    {% if room.available_rooms > 0 %}
-
-                        Select Room
-
-                    {% else %}
-
-                        Sold Out
-
-                    {% endif %}
-
-                </button>
-
-            </div>
-
-            {% empty %}
-
-            <p>
-                No rooms available at the moment.
-            </p>
-
-            {% endfor %}
-
-        </div>
-
-
-        <!-- No Search Results -->
-
-        <p id="noSearchResults" style="display: none;">
-            No matching room found.
-        </p>
-
-
-        <!-- Facilities -->
-
-        <div class="facilities-section">
-
-            <h2>
-                Select Facilities
-            </h2>
-
-            <div class="facility-container">
-
-                {% for facility in facilities %}
-
-                <label>
-
-                    <input
-                        type="checkbox"
-                        class="facility"
-                        data-name="{{ facility.name }}"
-                        data-price="{{ facility.price }}"
-                    >
-
-                    {{ facility.name }}
-
-                    <span>
-                        + Rs. {{ facility.price }}
-                    </span>
-
-                </label>
-
-                {% empty %}
-
-                <p>
-                    No facilities available at the moment.
-                </p>
-
-                {% endfor %}
-
-            </div>
-
-        </div>
-
-
-        <!-- Booking Summary -->
-
-        <div class="price-summary">
-
-            <h2>
-                Booking Summary
-            </h2>
-
-
-            <p>
-
-                <span>
-                    Selected Room
-                </span>
-
-                <span id="selectedRoom">
-                    Not Selected
-                </span>
-
-            </p>
-
-
-            <p>
-
-                <span>
-                    Room Price
-                </span>
-
-                <span id="roomPrice">
-                    Rs. 0
-                </span>
-
-            </p>
-
-
-            <p>
-
-                <span>
-                    Facilities
-                </span>
-
-                <span id="facilityPrice">
-                    Rs. 0
-                </span>
-
-            </p>
-
-
-            <h3>
-
-                <span>
-                    Total
-                </span>
-
-                <span id="totalPrice">
-                    Rs. 0
-                </span>
-
-            </h3>
-
-
-            <!-- Book Button -->
-
-            <button
-                id="bookButton"
-                class="bookButton"
-                disabled
-            >
-                Book Now
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- JavaScript -->
-
-    <script src="{% static 'lodge/js/rooms.js' %}"></script>
-
-
-    <!-- Room Search JavaScript -->
-
-    <script>
-
-        const roomSearch = document.getElementById("roomSearch");
-
-        const searchButton = document.getElementById("searchButton");
-
-        const roomCards = document.querySelectorAll(".room-card");
-
-        const noSearchResults = document.getElementById("noSearchResults");
-
-
-        function searchRooms() {
-
-            const searchValue = roomSearch.value.toLowerCase().trim();
-
-            let found = false;
-
-            roomCards.forEach(function(card) {
-
-                const roomName = card.querySelector("h2").textContent.toLowerCase();
-
-                if (roomName.includes(searchValue)) {
-
-                    card.style.display = "";
-
-                    found = true;
-
-                } else {
-
-                    card.style.display = "none";
-
-                }
-
-            });
-
-            noSearchResults.style.display = found ? "none" : "block";
-
-        }
-
-
-        searchButton.addEventListener("click", searchRooms);
-
-        roomSearch.addEventListener("input", searchRooms);
-
-    </script>
-
+  </section>
+
+  <section class="price-summary">
+    <h2>Your booking summary</h2>
+    <p><span>Selected room</span><strong id="selectedRoom">Not selected</strong></p>
+    <p><span>Room price</span><strong id="roomPrice">Rs. 0</strong></p>
+    <p><span>Facilities</span><strong id="facilityPrice">Rs. 0</strong></p>
+    <h3><span>Total</span><span id="totalPrice">Rs. 0</span></h3>
+    <button type="button" id="bookButton" class="bookButton" disabled>Continue to booking <span aria-hidden="true">→</span></button>
+    <p class="booking-hint">Choose an available room to continue. You'll be asked to log in before booking.</p>
+  </section>
+</main>
+
+<footer>
+  <a class="rooms-nav-logo" href="{% url 'home' %}" style="color:#fff">Lodge<span>Stay</span></a>
+  <p>A welcoming place to pause and feel at home.</p>
+  <small>© Lodge Stay. All rights reserved.</small>
+</footer>
+<script src="{% static 'lodge/js/rooms.js' %}"></script>
 </body>
-
 </html>
-
-
-
-            <!-- Book Button -->
-
-            <button
-                id="bookButton"
-                class="bookButton"
-                disabled
-            >
-                Book Now
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- JavaScript -->
-
-    <script src="{% static 'lodge/js/rooms.js' %}"></script>
-
-</body>
-
-</html>
-
