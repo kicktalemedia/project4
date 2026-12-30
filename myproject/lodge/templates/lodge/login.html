@@ -34,6 +34,7 @@
               action="{% url 'login' %}">
 
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
 
             <label>
                 Login As
