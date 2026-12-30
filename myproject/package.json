@@ -1,0 +1,12 @@
+{
+  "name": "lodgestay-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./lodge/static/src/input.css -o ./lodge/static/lodge/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./lodge/static/src/input.css -o ./lodge/static/lodge/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
